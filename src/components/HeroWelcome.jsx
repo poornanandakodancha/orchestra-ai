@@ -11,8 +11,7 @@ import {
 import SafeEventImage from './SafeEventImage.jsx';
 import { formatCurrency } from '../data/presets.js';
 
-const HERO_IMAGE_URL =
-  'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=80';
+const HERO_IMAGE_URL = '/hero-banner.png';
 
 const AGENT_STEPS = [
   {
