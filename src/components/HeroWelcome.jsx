@@ -11,7 +11,7 @@ import {
 import SafeEventImage from './SafeEventImage.jsx';
 import { formatCurrency } from '../data/presets.js';
 
-const HERO_IMAGE_URL = '/hero-banner.png.png';
+const HERO_IMAGE_URL = '/hero-banner.png';
 
 const AGENT_STEPS = [
   {
