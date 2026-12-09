@@ -18,6 +18,7 @@ import {
   getDaysUntil,
   getFutureDateString,
 } from '../data/presets.js';
+import SafeEventImage from './SafeEventImage.jsx';
 
 export default function Sidebar({
   form,
@@ -32,6 +33,7 @@ export default function Sidebar({
   const perGuest = Math.round(
     (Number(form.totalBudget) || 0) / Math.max(1, Number(form.guestCount) || 1)
   );
+  const selectedPreset = DEMO_PRESETS.find((p) => p.id === activePresetId) || null;
 
   const urgencyColor =
     daysUntil <= 14
@@ -91,39 +93,51 @@ export default function Sidebar({
                     onApplyPreset(presetPayload);
                   }
                 }}
-                className={`group flex cursor-pointer flex-col items-start rounded-xl border p-2.5 text-left transition ${
+                className={`group flex cursor-pointer flex-col overflow-hidden rounded-xl border text-left transition ${
                   isRunning ? 'pointer-events-none opacity-50' : ''
                 } ${ringMap[preset.badgeColor]}`}
               >
-                <div className="flex w-full items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-white group-hover:text-violet-200">
-                    {preset.name}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-[11px] font-semibold text-zinc-300">
+                {/* Preset Thumbnail Banner */}
+                <div className="relative h-14 w-full overflow-hidden">
+                  <SafeEventImage
+                    src={preset.imageUrl}
+                    alt={preset.name}
+                    className="h-full w-full"
+                    fallbackClassName={preset.fallbackGradient}
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/55 to-transparent" />
+                  <div className="absolute inset-x-2.5 bottom-1.5 flex items-center justify-between gap-2">
+                    <span className="truncate text-xs font-bold text-white drop-shadow group-hover:text-violet-200">
+                      {preset.name}
+                    </span>
+                    <span className="shrink-0 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-zinc-200 backdrop-blur-sm">
                       {formatCurrency(preset.totalBudget, preset.currency)}
                     </span>
-                    {onQuickRunPreset && (
-                      <button
-                        type="button"
-                        disabled={isRunning}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onQuickRunPreset(presetPayload);
-                        }}
-                        title="1-Click Fill & Run Pipeline"
-                        className="inline-flex items-center gap-1 rounded-md border border-violet-400/40 bg-violet-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-200 transition hover:bg-violet-500/40"
-                      >
-                        <Play className="h-2.5 w-2.5 fill-current" />
-                        Run
-                      </button>
-                    )}
                   </div>
                 </div>
-                <div className="mt-1 flex items-center gap-2 text-[11px] text-zinc-400">
-                  <span>{preset.guestCount} guests</span>
-                  <span>•</span>
-                  <span>{preset.tag}</span>
+
+                {/* Preset Meta & Quick Run */}
+                <div className="flex w-full items-center justify-between gap-2 px-2.5 py-2">
+                  <div className="flex min-w-0 items-center gap-1.5 truncate text-[11px] text-zinc-400">
+                    <span>{preset.guestCount} guests</span>
+                    <span>•</span>
+                    <span className="truncate">{preset.tag}</span>
+                  </div>
+                  {onQuickRunPreset && (
+                    <button
+                      type="button"
+                      disabled={isRunning}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onQuickRunPreset(presetPayload);
+                      }}
+                      title="1-Click Fill & Run Pipeline"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-violet-400/40 bg-violet-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-violet-200 transition hover:bg-violet-500/40"
+                    >
+                      <Play className="h-2.5 w-2.5 fill-current" />
+                      Run
+                    </button>
+                  )}
                 </div>
               </div>
             );
@@ -137,8 +151,31 @@ export default function Sidebar({
           e.preventDefault();
           onLaunch();
         }}
-        className="flex flex-col gap-3.5 rounded-2xl border border-white/10 bg-zinc-900/60 p-4 backdrop-blur-md"
+        className="flex flex-col gap-3.5 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 p-4 backdrop-blur-md"
       >
+        {selectedPreset && (
+          <div className="group relative -mx-4 -mt-4 mb-1 h-24 overflow-hidden border-b border-white/10">
+            <SafeEventImage
+              src={selectedPreset.imageUrl}
+              alt={selectedPreset.name}
+              className="h-full w-full"
+              fallbackClassName={selectedPreset.fallbackGradient}
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-zinc-950/25" />
+            <div className="absolute inset-x-4 bottom-2.5 flex flex-col gap-0.5">
+              <div className="font-mono text-[9px] font-bold uppercase tracking-wider text-cyan-300">
+                Selected Event Cover
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate text-xs font-bold text-white">{selectedPreset.name}</span>
+                <span className="shrink-0 rounded bg-black/65 px-1.5 py-0.5 font-mono text-[9px] text-zinc-200 backdrop-blur-sm">
+                  {selectedPreset.tag}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-violet-400" />

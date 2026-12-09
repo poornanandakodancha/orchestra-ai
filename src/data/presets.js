@@ -10,6 +10,9 @@ export const DEMO_PRESETS = [
     name: '24-Hour AI Hackathon',
     tag: 'Tight Timeline • High Density',
     badgeColor: 'violet',
+    imageUrl:
+      'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80',
+    fallbackGradient: 'bg-gradient-to-br from-violet-950 via-indigo-950 to-zinc-900',
     eventType: 'Tech Hackathon',
     daysAhead: 14,
     totalBudget: 150000,
@@ -23,6 +26,9 @@ export const DEMO_PRESETS = [
     name: 'Luxury Beach Wedding',
     tag: 'Weather Risk • VIP Logistics',
     badgeColor: 'amber',
+    imageUrl:
+      'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80',
+    fallbackGradient: 'bg-gradient-to-br from-amber-950 via-stone-900 to-zinc-900',
     eventType: 'Wedding',
     daysAhead: 45,
     totalBudget: 25000,
@@ -36,6 +42,9 @@ export const DEMO_PRESETS = [
     name: 'Startup Product Launch',
     tag: 'AV-Heavy • Press & Investors',
     badgeColor: 'cyan',
+    imageUrl:
+      'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=600&q=80',
+    fallbackGradient: 'bg-gradient-to-br from-cyan-950 via-slate-900 to-zinc-900',
     eventType: 'Startup Product Launch',
     daysAhead: 10,
     totalBudget: 80000,

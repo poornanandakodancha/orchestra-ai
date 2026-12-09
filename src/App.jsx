@@ -5,11 +5,11 @@ import {
   ListChecks,
   GitCompare,
   Sparkles,
-  BrainCircuit,
 } from 'lucide-react';
 import TopBar from './components/TopBar.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import WarRoom from './components/WarRoom.jsx';
+import HeroWelcome from './components/HeroWelcome.jsx';
 import ScheduleTab from './components/tabs/ScheduleTab.jsx';
 import BudgetTab from './components/tabs/BudgetTab.jsx';
 import ChecklistTab from './components/tabs/ChecklistTab.jsx';
@@ -397,18 +397,12 @@ export default function App() {
 
             {/* Tab Content */}
             {!activePlan ? (
-              <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-white/10 bg-zinc-950/40 px-6 py-16 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-500/30 bg-violet-500/10">
-                  <BrainCircuit className="h-6 w-6 text-violet-300" />
-                </div>
-                <h3 className="mt-4 text-sm font-bold text-white">
-                  Awaiting Mission Launch
-                </h3>
-                <p className="mt-1.5 max-w-md text-xs leading-relaxed text-zinc-400">
-                  Choose a Quick Demo Preset on the left or customize your event constraints, then click{' '}
-                  <span className="font-semibold text-violet-300">Launch Agent Pipeline</span> to generate your audited Schedule, Budget Split, Checklist, and Audit Diff Log.
-                </p>
-              </div>
+              <HeroWelcome
+                form={form}
+                selectedPreset={DEMO_PRESETS.find((p) => p.id === activePresetId) || null}
+                onLaunch={() => executePipeline()}
+                isRunning={isRunning}
+              />
             ) : activeTab === 'schedule' ? (
               <ScheduleTab draftV1={draftV1} finalV2={finalV2} />
             ) : activeTab === 'budget' ? (
