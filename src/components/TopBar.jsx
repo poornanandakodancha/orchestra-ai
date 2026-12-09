@@ -72,7 +72,12 @@ export default function TopBar({
         {/* Brand */}
         <div className="flex items-center gap-3">
           <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-violet-500/40 bg-gradient-to-br from-violet-600/30 via-fuchsia-600/20 to-cyan-500/20 shadow-lg shadow-violet-950/40">
-            <Cpu className="h-5 w-5 text-violet-300" />
+
+            <img
+  src="/logo.png.png"
+  alt="OrchestraAI Logo"
+  className="h-full w-full rounded-xl object-cover"
+/>
             {isRunning && (
               <span className="absolute -right-1 -top-1 flex h-3 w-3">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
