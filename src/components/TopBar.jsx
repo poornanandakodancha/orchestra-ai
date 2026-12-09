@@ -74,7 +74,7 @@ export default function TopBar({
           <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-violet-500/40 bg-gradient-to-br from-violet-600/30 via-fuchsia-600/20 to-cyan-500/20 shadow-lg shadow-violet-950/40">
 
             <img
-  src="/logo.png.png"
+  src="/logo.png"
   alt="OrchestraAI Logo"
   className="h-full w-full rounded-xl object-cover"
 />
